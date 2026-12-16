@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{font:16px "DM Sans",sans-serif;color:#271e19;background:#fffcf7}
+main{display:grid;grid-template-columns:49% 51%;min-height:100dvh}
+aside{background:linear-gradient(#160b04a8,transparent 34%,#15090433 51%,#170a03ed),url(/feast.jpg) center/cover;color:white;padding:6vh 4.5vw 9vh;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100dvh}
+.brand,h1,h2{font:600 46px/1.08 Fraunces,serif;letter-spacing:-.04em;margin:0}
+.brand{display:flex;align-items:center;font-size:32px}
+i,.primary,.field,small{display:flex;align-items:center;justify-content:center;gap:12px}
+i{background:#dd4818;padding:10px;border-radius:14px;margin-right:12px}
+span,em{color:#ff9959}
+strong,.dashboard b{font-size:12px;letter-spacing:2px}
+strong:before{content:"";display:inline-block;width:38px;height:2px;background:#ff9959;vertical-align:middle;margin-right:12px}
+h2{font-size:clamp(48px,5.4vw,96px);margin:20px 0}
+article{display:grid;place-items:center;padding:80px 7%;position:relative}
+form,.dashboard{width:min(100%,420px);overflow-wrap:anywhere;min-width:0}
+p,footer,small{color:#72675e}
+p{margin:12px 0 34px;line-height:1.5}
+label{font-weight:700;font-size:14px}
+.field{background:white;border:1px solid #ded6cd;padding:0 16px;height:55px;border-radius:12px;margin:9px 0 22px;color:#93877e}
+.field:focus-within{outline:2px solid #dc501d}
+.field svg{width:20px}
+input,button{font:inherit;color:inherit;background:none;border:0}
+.field input{outline:none;min-width:0;flex:1}
+button{cursor:pointer;display:inline-flex;padding:0}
+.primary{background:#c74010;color:white;width:100%;border-radius:12px;height:55px;font-weight:bold;margin-top:30px;box-shadow:0 5px 12px #aa370f24}
+.primary:hover{background:#a6340c}
+footer{text-align:center;border-top:1px solid #e8ddd3;padding-top:26px;margin-top:32px;font-size:15px}
+a,[role=alert],.dashboard button:not(.primary){color:#b8370b;text-decoration:none;font-weight:bold}
+small{position:absolute;bottom:26px;gap:7px}
+.roles{display:flex;gap:20px;text-transform:capitalize;margin-bottom:18px;accent-color:#c74010}
+.dashboard h1{margin-top:16px}
+.dashboard button:not(.primary){padding:8px 16px 8px 0}
+.row{padding:12px 0;border-top:1px solid #ddd}
+:disabled{opacity:.55}
+@media(max-width:760px){
+main{display:block}aside{position:relative;height:150px;padding:28px;background-position:center 45%}section{display:none}article{padding:44px 24px 85px}h1{font-size:38px}
+}
