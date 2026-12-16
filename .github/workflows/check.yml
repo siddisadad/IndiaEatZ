@@ -31,4 +31,4 @@ jobs:
           MYSQL_PASSWORD: ephemeral-test
           JWT_SECRET: test-only-secret-never-use-in-production
       - run: npm ci && npm run build
-        working-directory: web
+        working-directory: frontend

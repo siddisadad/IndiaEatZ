@@ -10,5 +10,58 @@ services:
       - "127.0.0.1:3307:3306"
     volumes:
       - data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping --host=127.0.0.1 --user=$$MYSQL_USER --password=$$MYSQL_PASSWORD --silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command:
+      [
+        "sh",
+        "-c",
+        "flask --app backend.api init-db && flask --app backend.api run --debug --host=0.0.0.0",
+      ]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?required}
+      LOCAL_HTTP: "1"
+      LIMITER_URI: memory://
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: indiaeatz
+      MYSQL_USER: indiaeatz
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?required}
+      MYSQL_SSL: "0"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./backend:/app/backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_PROXY_TARGET: http://api:5000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
 volumes:
   data:
