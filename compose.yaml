@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: indiaeatz
+      MYSQL_USER: indiaeatz
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?required}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - data:/var/lib/mysql
+volumes:
+  data:
