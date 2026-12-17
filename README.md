@@ -37,6 +37,16 @@ Compose starts MySQL, the Flask API, and the Vite frontend. The API initializes 
 
 Use `docker compose logs -f` to view service logs and `docker compose down` to stop the services. Database data remains in a Docker volume; `docker compose down -v` also deletes that data. This Compose setup is for local development only. It disables MySQL TLS on the private local container network and uses Flask's development server.
 
+## Seed local dummy accounts
+
+After initializing the database with `flask --app backend.api init-db`, run `backend/seed_dummy_data.sql` using the MySQL client. For example, from a shell that supports input redirection:
+
+```sh
+mysql --host=127.0.0.1 --port=3306 --user=indiaeatz --password indiaeatz < backend/seed_dummy_data.sql
+```
+
+The script is safe to rerun and only adds or refreshes its four sample accounts. They all use `Sid@123456789`: `customer@example.com`, `seller@example.com`, `pending-seller@example.com`, and `inactive@example.com`. These reserved example.com addresses pass the app's syntax validation but are not intended for email delivery. Do not use these accounts outside local development. This project currently has no product or order tables to seed.
+
 ## Run the API and frontend outside Docker
 
 This option still uses Docker Compose for MySQL. Use Python 3.12 and Node 24. Create the `.env` file as above, then start only the database with `docker compose up -d mysql`. From the repository root, create a Python environment, install dependencies, initialize MySQL, and start Flask:
